@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { projects } from '../data/projects'
+import PacketFlowDemo from '../components/PacketFlowDemo'
 
 export default function ProjectDetail() {
   const { id } = useParams()
@@ -19,6 +20,7 @@ export default function ProjectDetail() {
         <section className="panel"><h2>Project highlights</h2><div className="check-list">{project.highlights.map(h => <div key={h}><CheckCircle2 size={18}/><span>{h}</span></div>)}</div></section>
         <aside className="panel"><h2>Architecture / stack</h2><div className="stack-list">{project.architecture.map((a,i) => <div key={a}><span>{String(i+1).padStart(2,'0')}</span>{a}</div>)}</div></aside>
       </div>
+      {project.id === 'coffee-network' && <PacketFlowDemo />}
       <section className="panel code-panel"><h2>Configuration / implementation notes</h2><pre><code>{project.code}</code></pre></section>
       {project.images?.length > 0 && (
         <section className="project-section">
