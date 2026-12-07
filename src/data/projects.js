@@ -460,6 +460,8 @@ Hosting: Azure Static Web Apps + App Service`
 
     category: 'Cloud Architecture',
 
+    repositoryUrl: 'https://github.com/Tmanlip/multi-cloud-lab',
+
     type: 'Multi-Cloud Infrastructure & DevOps',
 
     summary:

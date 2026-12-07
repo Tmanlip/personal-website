@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, ExternalLink } from 'lucide-react'
 import { projects } from '../data/projects'
 import PacketFlowDemo from '../components/PacketFlowDemo'
 
@@ -15,6 +15,13 @@ export default function ProjectDetail() {
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
         <div className="tags large">{project.tags.map(t => <span key={t}>{t}</span>)}</div>
+        {project.repositoryUrl && (
+          <div className="hero-actions">
+            <a className="btn secondary" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+              View source repository <ExternalLink size={17} />
+            </a>
+          </div>
+        )}
       </div>
       <div className="detail-grid">
         <section className="panel"><h2>Project highlights</h2><div className="check-list">{project.highlights.map(h => <div key={h}><CheckCircle2 size={18}/><span>{h}</span></div>)}</div></section>
