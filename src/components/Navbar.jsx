@@ -1,11 +1,20 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, Network, X } from 'lucide-react'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [creativeOpen, setCreativeOpen] = useState(false)
+  const { pathname } = useLocation()
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {
+    setMenuOpen(false)
+    setCreativeOpen(false)
+  }
+
+  const creativeActive =
+    pathname.startsWith('/photography') ||
+    pathname.startsWith('/novel-writing')
 
   return (
     <header className="nav-wrap">
@@ -42,6 +51,34 @@ export default function Navbar() {
           <NavLink to="/writeups" onClick={closeMenu}>
             CTF Write-ups
           </NavLink>
+
+          <div
+            className={`nav-creative${creativeOpen ? ' open' : ''}`}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                setCreativeOpen(false)
+              }
+            }}  
+          >
+            <button
+              type="button"
+              className={`nav-creative-toggle${creativeActive ? ' active' : ''}`}
+              aria-expanded={creativeOpen}
+              onClick={() => setCreativeOpen((open) => !open)}
+            >
+              Creative
+            </button>
+
+            <div className="nav-creative-menu">
+              <NavLink to="/photography" onClick={closeMenu}>
+                Photography
+              </NavLink>
+
+              <NavLink to="/novel-writing" onClick={closeMenu}>
+                Novel writing
+              </NavLink>
+            </div>
+          </div>
 
           {/*<NavLink to="/k-youth" onClick={closeMenu}>
             K-Youth

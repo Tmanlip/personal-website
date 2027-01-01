@@ -9,6 +9,8 @@ import WriteupDetail from './pages/WriteUpDetail'
 import About from './pages/About'
 import WriteupCollection from './pages/WriteupCollection'
 import KYouth from './pages/KYouth'
+import Photography from './pages/Photography'
+import NovelWriting from './pages/NovelWriting'
 
 export default function App() {
   return (
@@ -37,6 +39,8 @@ export default function App() {
         />
 
         <Route path="/k-youth" element={<KYouth />} />
+        <Route path="/photography" element={<Photography />} />
+        <Route path="/novel-writing" element={<NovelWriting />} />
         <Route path="/about" element={<About />} />
       </Routes>
 

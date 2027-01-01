@@ -28,29 +28,29 @@ export default function Home() {
       <section className="hero container">
         <div className="hero-content">
           <div className="eyebrow">
-            NETWORKING · CLOUD · SECURITY
+            HI, I'M AIMAN · NETWORKING · CLOUD · SECURITY
           </div>
 
           <h1>
-            Building systems.
+            I build systems,
             <br />
 
             <span>
-              Documenting the process.
+              then explain how they work.
             </span>
           </h1>
 
           <p className="hero-copy">
-            A technical portfolio documenting my work in
-            computer networking, cloud architecture,
-            application development and cybersecurity.
+            I'm a Computer Networks and Security graduate
+            interested in cloud engineering, network
+            architecture and cybersecurity.
           </p>
 
           <p className="hero-copy">
-            From Cisco Packet Tracer labs and cloud
-            deployments to CTF learning paths, I focus on
-            understanding how systems are designed, secured,
-            deployed and troubleshooted.
+            This portfolio is my working notebook: Cisco
+            labs, cloud deployments and CTF challenges,
+            documented with the decisions, mistakes and
+            troubleshooting behind the final result.
           </p>
 
           <div className="hero-actions">
@@ -72,66 +72,29 @@ export default function Home() {
           </div>
         </div>
 
-        {/* TERMINAL */}
-        <div className="hero-terminal">
-          <div className="terminal-bar">
-            <span></span>
-            <span></span>
-            <span></span>
-
-            <small>
-              portfolio@tma:~
-            </small>
+        <aside className="hero-profile-card" aria-label="About the portfolio author">
+          <div className="hero-profile-image">
+            <img
+              src="/images/gambar-selfie.jpeg"
+              alt="Tengku Muhammad Aiman Aliff"
+            />
+            <span className="hero-profile-location">
+              Shah Alam, Malaysia
+            </span>
           </div>
 
-          <pre>
-            <code>
-              <span className="muted">
-                $
-              </span>
-              {' whoami\n'}
+          <div className="hero-profile-copy">
+            <div>
+              <strong>Tengku Muhammad Aiman Aliff</strong>
+              <span>Computer Networks · Cloud · Security</span>
+            </div>
 
-              <span className="success">
-                ›
-              </span>
-              {' Network & Security Student\n\n'}
-
-              <span className="muted">
-                $
-              </span>
-              {' show focus\n'}
-
-              <span className="success">
-                ✓
-              </span>
-              {' Network Engineering\n'}
-
-              <span className="success">
-                ✓
-              </span>
-              {' Cloud Architecture\n'}
-
-              <span className="success">
-                ✓
-              </span>
-              {' DevOps & Deployment\n'}
-
-              <span className="success">
-                ✓
-              </span>
-              {' Cybersecurity\n\n'}
-
-              <span className="muted">
-                $
-              </span>
-              {' status\n'}
-
-              <span className="success">
-                online
-              </span>
-            </code>
-          </pre>
-        </div>
+            <span className="hero-profile-status">
+              <i></i>
+              Building & learning
+            </span>
+          </div>
+        </aside>
       </section>
 
       {/* =========================
