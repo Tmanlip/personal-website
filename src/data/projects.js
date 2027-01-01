@@ -361,6 +361,76 @@ interface fastEthernet0/11
   },
 
   {
+    id: 'retail-shop-network',
+
+    title: 'Retail Store Enterprise Network',
+
+    category: 'Packet Tracer',
+
+    type: 'Networking Lab',
+
+    summary:
+      'A segmented retail network with POS, self-checkout, back-office, guest Wi-Fi and printer VLANs, inter-VLAN routing, DHCP, guest isolation and edge NAT.',
+
+    status: 'Completed',
+
+    featured: true,
+
+    tags: [
+      'Cisco',
+      'Packet Tracer',
+      'VLAN',
+      'Layer 3 Switching',
+      'DHCP',
+      'ACL',
+      'NAT',
+      'Network Security'
+    ],
+
+    images: [
+      {
+        title: 'Retail Store Network Topology',
+        src: '/images/projects/retail-shop-network/topology.png',
+        alt: 'Retail store network topology with ISP, edge router, Layer 3 switch, front and back store switches, POS, self-checkout, back-office and guest Wi-Fi devices.',
+        caption:
+          'Hierarchical retail network connecting front-store and back-store devices to a routed core, edge router, ISP and payment server.'
+      }
+    ],
+
+    highlights: [
+      'Six VLANs separate POS, self-checkout, back-office, guest Wi-Fi, printers and management traffic.',
+      'L3-SW1 provides inter-VLAN routing and DHCP services.',
+      'FrontStore and BackStore access switches connect to the Layer 3 core using VLAN trunks.',
+      'An inbound guest ACL blocks access to private internal networks.',
+      'EdgeRouter provides NAT overload and routes between the retail network and ISP.',
+      'Access switch ports use port security and unused ports are assigned to a disabled parking VLAN.'
+    ],
+
+    architecture: [
+      'Payment Server connected to the ISP router',
+      'ISP router connected to EdgeRouter',
+      'EdgeRouter provides NAT and routes to L3-SW1',
+      'L3-SW1 provides VLAN gateways, DHCP and guest ACL enforcement',
+      'FrontStore switch serves POS, self-checkout and guest Wi-Fi',
+      'BackStore switch serves back-office devices and printers'
+    ],
+
+    code: `VLAN 10  POS             192.168.10.0/24
+VLAN 20  Self-checkout   192.168.20.0/24
+VLAN 30  Back office     192.168.30.0/24
+VLAN 40  Guest Wi-Fi     192.168.40.0/24
+VLAN 50  Printers        192.168.50.0/24
+VLAN 99  Management      192.168.99.0/24
+
+Core: L3-SW1 (3560) performs inter-VLAN routing and DHCP.
+Access: FrontStore and BackStore (2960) connect with 802.1Q trunks.
+Guest policy: inbound GUEST-FILTER on VLAN 40 blocks private 192.168.0.0/16 networks.
+Edge: EdgeRouter performs NAT overload toward the ISP.
+
+The source configurations are available in the project image folder.`
+  },
+
+  {
     id: 'aslaw-cloud',
 
     title: 'ASLAW Smart Legal System',

@@ -2026,8 +2026,28 @@ code {
   min-width: 720px;
 }
 
-.architecture-background {
+.architecture-svg:not(.retail-architecture-svg) .architecture-background {
   fill: url(#architecture-background);
+}
+
+.retail-architecture-svg {
+  min-width: 1000px;
+}
+
+.retail-architecture-svg .device-label {
+  font-size: 13px;
+}
+
+.retail-architecture-svg .device-subtitle {
+  font-size: 9px;
+}
+
+.retail-architecture-svg .architecture-background {
+  fill: url(#retail-architecture-background);
+}
+
+.retail-architecture-svg .architecture-route-glow {
+  filter: url(#retail-packet-glow);
 }
 
 .architecture-links path {
@@ -2040,6 +2060,16 @@ code {
 
 .architecture-links .wireless-link {
   stroke-dasharray: 4 7;
+}
+
+.retail-architecture-svg .architecture-links .trunk-link {
+  stroke-dasharray: 9 7;
+  stroke-width: 4;
+}
+
+.retail-architecture-svg .architecture-links .link-down {
+  stroke: #ed315f;
+  stroke-width: 4;
 }
 
 .architecture-route-glow,
@@ -2136,6 +2166,10 @@ code {
   filter: drop-shadow(0 0 7px rgba(255, 57, 215, 0.65));
 }
 
+.architecture-device.is-unconnected {
+  opacity: 0.5;
+}
+
 .topology-demo-legend {
   display: flex;
   align-items: center;
@@ -2159,6 +2193,35 @@ code {
   padding: 0 5px;
   color: var(--accent-neon);
 }
+
+.retail-vlan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin-top: 16px;
+}
+
+.retail-vlan-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a8b6c4;
+  font-size: 11px;
+}
+
+.vlan-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.vlan-10 { background: #ff39d7; }
+.vlan-20 { background: #72d6ff; }
+.vlan-30 { background: #ffc46e; }
+.vlan-40 { background: #ed315f; }
+.vlan-50 { background: #8ee6a4; }
+.vlan-99 { background: #b7a0ff; }
 
 .packet-demo-footer {
   display: flex;
